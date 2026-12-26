@@ -1,0 +1,6 @@
+Flask
+pandas
+joblib
+scikit-learn
+PyPDF2
+python-docx

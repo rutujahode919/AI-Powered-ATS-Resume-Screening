@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Dashboard - AI ATS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f8fb;
+            font-family: Arial, sans-serif;
+            color: #202124;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e8ebef;
+            padding: 15px 0;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: #202124;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: linear-gradient(
+                135deg,
+                #19b99a,
+                #1677ff
+            );
+
+            color: white;
+            font-weight: 700;
+            margin-right: 9px;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page {
+            max-width: 1180px;
+            margin: auto;
+            padding: 38px 20px 60px;
+        }
+
+        /* ================= WELCOME ================= */
+
+        .welcome-title {
+            font-size: 31px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .welcome-title span {
+            font-size: 28px;
+            margin-left: 5px;
+        }
+
+        .welcome-text {
+            color: #667085;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* ================= RESUME BANNER ================= */
+
+        .resume-banner {
+
+            position: relative;
+
+            min-height: 245px;
+
+            border-radius: 18px;
+
+            border: 1.5px solid #20c997;
+
+            background:
+                radial-gradient(
+                    circle at 15% 50%,
+                    rgba(32, 201, 151, 0.16),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(22, 119, 255, 0.12),
+                    transparent 35%
+                ),
+                #f0faf8;
+
+            display: flex;
+            align-items: center;
+
+            padding: 35px 55px;
+
+            overflow: hidden;
+
+            margin-bottom: 45px;
+        }
+
+        .resume-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .resume-small-title {
+            color: #16a085;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .resume-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .resume-description {
+            color: #52606d;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ================= RESUME ICON ================= */
+
+        .resume-visual {
+
+            position: absolute;
+
+            right: 55px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 190px;
+            height: 170px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .document {
+
+            width: 105px;
+            height: 135px;
+
+            background: white;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.10);
+
+            position: relative;
+
+            padding: 22px 15px;
+        }
+
+        .document:before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            right: 0;
+
+            width: 28px;
+            height: 28px;
+
+            background: #dff7f1;
+
+            clip-path: polygon(
+                0 0,
+                100% 100%,
+                100% 0
+            );
+        }
+
+        .document-line {
+
+            height: 7px;
+
+            background: #dfe5ea;
+
+            border-radius: 10px;
+
+            margin-bottom: 11px;
+        }
+
+        .document-line.short {
+            width: 65%;
+        }
+
+        .document-line.green {
+            width: 80%;
+            background: #b8eadc;
+        }
+
+        .upload-circle {
+
+            position: absolute;
+
+            right: 0;
+            bottom: 10px;
+
+            width: 58px;
+            height: 58px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(
+                135deg,
+                #20c997,
+                #1685ff
+            );
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 27px;
+
+            box-shadow:
+                0 10px 25px rgba(22,119,255,0.22);
+        }
+
+        /* ================= JOB HEADER ================= */
+
+        .section-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            margin: 0;
+        }
+
+        .explore-link {
+
+            color: #635bff;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            font-size: 15px;
+        }
+
+        .explore-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= JOB CARD ================= */
+
+        .job-card {
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 15px;
+
+            padding: 24px;
+
+            margin-bottom: 16px;
+
+            transition: 0.2s ease;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .job-card:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 28px rgba(0,0,0,0.07);
+        }
+
+        .job-title {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        .company {
+
+            color: #667085;
+
+            margin-bottom: 5px;
+        }
+
+        .location {
+
+            color: #7b8490;
+
+            font-size: 14px;
+
+            margin-bottom: 13px;
+        }
+
+        .description {
+
+            color: #667085;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+        /* ================= SKILLS ================= */
+
+        .skill {
+
+            display: inline-block;
+
+            background: #f0f3f6;
+
+            color: #475467;
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            margin: 3px 3px 3px 0;
+        }
+
+        /* ================= APPLY BUTTON ================= */
+
+        .apply-btn {
+
+            background: #20b486;
+
+            border: none;
+
+            color: white;
+
+            font-weight: 600;
+
+            border-radius: 8px;
+
+            padding: 10px 20px;
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            transition: 0.2s;
+        }
+
+        .apply-btn:hover {
+
+            background: #169c73;
+
+            color: white;
+        }
+
+        /* ================= APPLICATIONS ================= */
+
+        .application-section {
+
+            margin-top: 50px;
+        }
+
+        .application-card {
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            margin-bottom: 14px;
+        }
+
+        .application-title {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .application-info {
+
+            color: #667085;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .score {
+
+            font-size: 24px;
+
+            font-weight: 700;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-box {
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 15px;
+
+            padding: 45px 20px;
+
+            text-align: center;
+
+            color: #667085;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            .page {
+                padding: 25px 15px 45px;
+            }
+
+            .welcome-title {
+                font-size: 26px;
+            }
+
+            .resume-banner {
+
+                min-height: 300px;
+
+                padding: 30px;
+
+            }
+
+            .resume-content {
+                max-width: 100%;
+            }
+
+            .resume-title {
+                font-size: 24px;
+            }
+
+            .resume-visual {
+
+                opacity: 0.25;
+
+                right: 10px;
+            }
+
+            .section-header {
+
+                align-items: flex-start;
+
+                gap: 10px;
+
+                flex-direction: column;
+            }
+
+            .apply-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <div class="d-flex align-items-center justify-content-between">
+
+            <a
+                href="{{ url_for('candidate_dashboard') }}"
+                class="brand"
+            >
+
+                <span class="brand-icon">
+                    AI
+                </span>
+
+                AI-Powered ATS
+
+            </a>
+
+
+            <div>
+
+                <span class="text-muted me-3 d-none d-md-inline">
+                    {{ session.get("user_name") }}
+                </span>
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="btn btn-outline-dark btn-sm"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<div class="page">
+
+
+    <!-- =================================================
+         WELCOME
+    ================================================== -->
+
+    <div class="welcome-title">
+
+        Welcome, {{ session.get("user_name") }}
+
+        <span>👋</span>
+
+    </div>
+
+    <div class="welcome-text">
+
+        Find jobs that match your skills and experience.
+
+    </div>
+
+
+
+    <!-- =================================================
+         RESUME BANNER
+    ================================================== -->
+
+    <div class="resume-banner">
+
+
+        <div class="resume-content">
+
+            <div class="resume-small-title">
+
+                AI RESUME SCREENING
+
+            </div>
+
+
+            <div class="resume-title">
+
+                Find jobs that match your experience
+
+            </div>
+
+
+            <p class="resume-description">
+
+                Choose a job below and upload your resume.
+                Our ATS will analyze your skills and show
+                your match score.
+
+            </p>
+
+        </div>
+
+
+        <!-- VISUAL ONLY
+             NO UPLOAD BUTTON HERE
+        -->
+
+        <div class="resume-visual">
+
+            <div class="document">
+
+                <div class="document-line green"></div>
+
+                <div class="document-line"></div>
+
+                <div class="document-line"></div>
+
+                <div class="document-line short"></div>
+
+                <div class="document-line green"></div>
+
+                <div class="document-line short"></div>
+
+            </div>
+
+
+            <div class="upload-circle">
+
+                ↑
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         NEW JOBS
+    ================================================== -->
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            New Jobs
+        </h2>
+
+        <a
+            href="#jobs"
+            class="explore-link"
+        >
+            Explore More Jobs →
+        </a>
+
+    </div>
+
+
+    <div id="jobs">
+
+
+        {% if jobs and jobs|length > 0 %}
+
+
+            {% for job in jobs %}
+
+                <div class="job-card">
+
+
+                    <div class="row align-items-center">
+
+
+                        <!-- JOB INFORMATION -->
+
+                        <div class="col-md-9">
+
+
+                            <div class="job-title">
+
+                                {{ job["title"] }}
+
+                            </div>
+
+
+                            {% if job["company"] %}
+
+                                <div class="company">
+
+                                    {{ job["company"] }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if job["location"] %}
+
+                                <div class="location">
+
+                                    📍 {{ job["location"] }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if job["description"] %}
+
+                                <div class="description">
+
+                                    {{ job["description"] }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if job["skills"] %}
+
+                                <div>
+
+                                    {% for skill in job["skills"].split(",") %}
+
+                                        {% if skill.strip() %}
+
+                                            <span class="skill">
+
+                                                {{ skill.strip() }}
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+
+                        <!-- APPLY -->
+
+                        <div class="col-md-3 text-md-end mt-3 mt-md-0">
+
+                            <!--
+                                THIS IS THE ONLY RESUME UPLOAD ENTRY
+                            -->
+
+                            <a
+                                href="{{ url_for('upload_resume', job_id=job['id']) }}"
+                                class="apply-btn"
+                            >
+
+                                Upload Resume
+
+                            </a>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-box">
+
+                <h5 class="mb-2">
+                    No jobs available
+                </h5>
+
+                <p class="mb-0">
+                    New job opportunities will appear here.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         MY APPLICATIONS
+    ================================================== -->
+
+    <div class="application-section">
+
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+
+                My Applications
+
+            </h2>
+
+        </div>
+
+
+        {% if applications and applications|length > 0 %}
+
+
+            {% for application in applications %}
+
+
+                <div class="application-card">
+
+
+                    <div class="row align-items-center">
+
+
+                        <div class="col-md-8">
+
+
+                            <div class="application-title">
+
+                                {{ application["title"] }}
+
+                            </div>
+
+
+                            {% if application["company"] %}
+
+                                <div class="application-info">
+
+                                    {{ application["company"] }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="application-info">
+
+                                Resume:
+                                {{ application["filename"] }}
+
+                                {% if application["created_at"] %}
+
+                                    <br>
+
+                                    Applied:
+                                    {{ application["created_at"] }}
+
+                                {% endif %}
+
+                            </div>
+
+
+                            {% if application["matched_skills"] %}
+
+                                <div class="mb-2">
+
+                                    <strong>
+                                        Matched Skills:
+                                    </strong>
+
+                                    <br>
+
+                                    {% for skill in application["matched_skills"] %}
+
+                                        <span class="skill">
+
+                                            {{ skill }}
+
+                                        </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+
+                            <div class="text-muted small">
+
+                                ATS Match Score
+
+                            </div>
+
+
+                            <div class="score">
+
+                                {{ application["score"] }}%
+
+                            </div>
+
+
+                            {% if application["score"] >= 70 %}
+
+                                <span class="badge bg-success">
+
+                                    Shortlisted
+
+                                </span>
+
+                            {% elif application["score"] >= 40 %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Under Review
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Rejected
+
+                                </span>
+
+                            {% endif %}
+
+
+                            <div class="mt-3">
+
+                                <a
+                                    href="{{ url_for('resume_result', resume_id=application['id']) }}"
+                                    class="btn btn-dark btn-sm"
+                                >
+
+                                    View Result
+
+                                </a>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-box">
+
+                <h5>
+                    No applications yet
+                </h5>
+
+                <p class="mb-0">
+
+                    Upload your resume for a job to see
+                    your application and ATS score here.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard - AI ATS</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f8fb;
+            font-family: Arial, sans-serif;
+            color: #202124;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e8ebef;
+            padding: 15px 0;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: #202124;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: linear-gradient(
+                135deg,
+                #19b99a,
+                #1677ff
+            );
+
+            color: white;
+            font-weight: 700;
+            margin-right: 9px;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page {
+            max-width: 1180px;
+            margin: auto;
+            padding: 38px 20px 60px;
+        }
+
+        /* ================= WELCOME ================= */
+
+        .welcome-title {
+            font-size: 31px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .welcome-text {
+            color: #667085;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* ================= RECRUITER BANNER ================= */
+
+        .recruiter-banner {
+
+            position: relative;
+
+            min-height: 235px;
+
+            border-radius: 18px;
+
+            border: 1.5px solid #20c997;
+
+            background:
+                radial-gradient(
+                    circle at 15% 50%,
+                    rgba(32, 201, 151, 0.16),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(22, 119, 255, 0.12),
+                    transparent 35%
+                ),
+                #f0faf8;
+
+            display: flex;
+            align-items: center;
+
+            padding: 35px 55px;
+
+            overflow: hidden;
+
+            margin-bottom: 45px;
+        }
+
+        .banner-content {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .banner-small-title {
+            color: #16a085;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .banner-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .banner-description {
+            color: #52606d;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ================= PEOPLE VISUAL ================= */
+
+        .people-visual {
+
+            position: absolute;
+
+            right: 60px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 200px;
+            height: 165px;
+        }
+
+        .person {
+
+            position: absolute;
+
+            border-radius: 50%;
+        }
+
+        .person.one {
+
+            width: 58px;
+            height: 58px;
+
+            background: #ffffff;
+
+            left: 30px;
+            top: 10px;
+
+            border: 5px solid #d9f4ec;
+        }
+
+        .person.one:after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 82px;
+            height: 45px;
+
+            background: #20b486;
+
+            border-radius: 50px 50px 15px 15px;
+
+            left: -17px;
+            top: 52px;
+        }
+
+        .person.two {
+
+            width: 48px;
+            height: 48px;
+
+            background: #ffffff;
+
+            right: 25px;
+            top: 25px;
+
+            border: 5px solid #dcecff;
+        }
+
+        .person.two:after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 70px;
+            height: 40px;
+
+            background: #1677ff;
+
+            border-radius: 50px 50px 15px 15px;
+
+            left: -16px;
+            top: 42px;
+        }
+
+        .person.three {
+
+            width: 40px;
+            height: 40px;
+
+            background: #ffffff;
+
+            left: 78px;
+            bottom: 10px;
+
+            border: 5px solid #eee5ff;
+        }
+
+        .person.three:after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 58px;
+            height: 32px;
+
+            background: #7658e8;
+
+            border-radius: 50px 50px 15px 15px;
+
+            left: -14px;
+            top: 34px;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            margin: 0;
+        }
+
+        /* ================= CREATE JOB ================= */
+
+        .create-job-btn {
+
+            background: #20b486;
+
+            border: none;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+        .create-job-btn:hover {
+
+            background: #169c73;
+
+            color: white;
+        }
+
+        /* ================= JOB CARD ================= */
+
+        .job-card {
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 15px;
+
+            padding: 24px;
+
+            margin-bottom: 16px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.03);
+
+            transition: 0.2s ease;
+        }
+
+        .job-card:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 28px rgba(0,0,0,0.07);
+        }
+
+        .job-title {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .job-info {
+
+            color: #667085;
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+        .job-description {
+
+            color: #667085;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-top: 12px;
+
+            margin-bottom: 13px;
+        }
+
+        /* ================= SKILLS ================= */
+
+        .skill {
+
+            display: inline-block;
+
+            background: #f0f3f6;
+
+            color: #475467;
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            margin: 3px 3px 3px 0;
+        }
+
+        /* ================= JOB ACTIONS ================= */
+
+        .action-btn {
+
+            border-radius: 8px;
+
+            padding: 9px 14px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            margin-left: 5px;
+        }
+
+        .candidate-btn {
+
+            background: #202124;
+
+            color: white;
+        }
+
+        .candidate-btn:hover {
+
+            background: #000000;
+
+            color: white;
+        }
+
+        .ranking-btn {
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+        }
+
+        .ranking-btn:hover {
+
+            background: #e0e7ff;
+
+            color: #4338ca;
+        }
+
+        /* ================= RECENT CANDIDATES ================= */
+
+        .candidate-section {
+
+            margin-top: 50px;
+        }
+
+        .candidate-card {
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            margin-bottom: 13px;
+        }
+
+        .candidate-name {
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-bottom: 4px;
+        }
+
+        .candidate-email {
+
+            color: #667085;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        .candidate-job {
+
+            color: #475467;
+
+            font-size: 14px;
+        }
+
+        .score {
+
+            font-size: 23px;
+
+            font-weight: 700;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-box {
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 15px;
+
+            padding: 45px 20px;
+
+            text-align: center;
+
+            color: #667085;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+            .page {
+                padding: 25px 15px 45px;
+            }
+
+            .welcome-title {
+                font-size: 26px;
+            }
+
+            .recruiter-banner {
+
+                min-height: 280px;
+
+                padding: 30px;
+            }
+
+            .banner-title {
+                font-size: 24px;
+            }
+
+            .people-visual {
+
+                opacity: 0.25;
+
+                right: 10px;
+            }
+
+            .section-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+            .action-btn {
+
+                margin: 5px 3px 0 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <div class="d-flex align-items-center justify-content-between">
+
+            <a
+                href="{{ url_for('recruiter_dashboard') }}"
+                class="brand"
+            >
+
+                <span class="brand-icon">
+                    AI
+                </span>
+
+                AI-Powered ATS
+
+            </a>
+
+
+            <div>
+
+                <span class="text-muted me-3 d-none d-md-inline">
+
+                    {{ session.get("user_name") }}
+
+                </span>
+
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="btn btn-outline-dark btn-sm"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="page">
+
+
+    <!-- =================================================
+         WELCOME
+    ================================================== -->
+
+    <div class="welcome-title">
+
+        Welcome, {{ session.get("user_name") }}
+
+        <span>👋</span>
+
+    </div>
+
+
+    <div class="welcome-text">
+
+        Manage your job openings and find the right candidates.
+
+    </div>
+
+
+
+    <!-- =================================================
+         RECRUITER BANNER
+    ================================================== -->
+
+    <div class="recruiter-banner">
+
+
+        <div class="banner-content">
+
+            <div class="banner-small-title">
+
+                SMART RECRUITMENT
+
+            </div>
+
+
+            <div class="banner-title">
+
+                Find the right candidate faster
+
+            </div>
+
+
+            <p class="banner-description">
+
+                Create job openings, review candidate resumes,
+                compare ATS scores and rank applicants based
+                on their skills.
+
+            </p>
+
+        </div>
+
+
+        <div class="people-visual">
+
+            <div class="person one"></div>
+
+            <div class="person two"></div>
+
+            <div class="person three"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         MY JOBS
+    ================================================== -->
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+
+            My Job Openings
+
+        </h2>
+
+
+        <a
+            href="{{ url_for('create_job') }}"
+            class="create-job-btn"
+        >
+
+            + Create Job
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =================================================
+         JOBS
+    ================================================== -->
+
+    {% if jobs and jobs|length > 0 %}
+
+
+        {% for job in jobs %}
+
+
+            <div class="job-card">
+
+
+                <div class="row align-items-center">
+
+
+                    <!-- JOB DETAILS -->
+
+                    <div class="col-md-8">
+
+
+                        <div class="job-title">
+
+                            {{ job["title"] }}
+
+                        </div>
+
+
+                        {% if job["company"] %}
+
+                            <div class="job-info">
+
+                                🏢 {{ job["company"] }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if job["location"] %}
+
+                            <div class="job-info">
+
+                                📍 {{ job["location"] }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if job["description"] %}
+
+                            <div class="job-description">
+
+                                {{ job["description"] }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if job["skills"] %}
+
+                            <div>
+
+                                {% for skill in job["skills"].split(",") %}
+
+                                    {% if skill.strip() %}
+
+                                        <span class="skill">
+
+                                            {{ skill.strip() }}
+
+                                        </span>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+
+                        <a
+                            href="{{ url_for('candidates', job_id=job['id']) }}"
+                            class="action-btn candidate-btn"
+                        >
+
+                            View Candidates
+
+                        </a>
+
+
+                        <a
+                            href="{{ url_for('candidate_ranking', job_id=job['id']) }}"
+                            class="action-btn ranking-btn"
+                        >
+
+                            Ranking
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <div class="empty-box">
+
+            <h5 class="mb-2">
+
+                No job openings yet
+
+            </h5>
+
+
+            <p class="mb-3">
+
+                Create your first job opening to start
+                receiving candidates.
+
+            </p>
+
+
+            <a
+                href="{{ url_for('create_job') }}"
+                class="create-job-btn"
+            >
+
+                + Create Your First Job
+
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =================================================
+         RECENT CANDIDATES
+    ================================================== -->
+
+    <div class="candidate-section">
+
+
+        <div class="section-header">
+
+            <h2 class="section-title">
+
+                Recent Candidates
+
+            </h2>
+
+        </div>
+
+
+
+        {% if candidates and candidates|length > 0 %}
+
+
+            {% for candidate in candidates %}
+
+
+                <div class="candidate-card">
+
+
+                    <div class="row align-items-center">
+
+
+                        <div class="col-md-8">
+
+
+                            <div class="candidate-name">
+
+                                {{ candidate["name"] }}
+
+                            </div>
+
+
+                            <div class="candidate-email">
+
+                                {{ candidate["email"] }}
+
+                            </div>
+
+
+                            <div class="candidate-job">
+
+                                Applied for:
+
+                                <strong>
+                                    {{ candidate["job_title"] }}
+                                </strong>
+
+                            </div>
+
+
+                            {% if candidate["matched_skills"] %}
+
+                                <div class="mt-2">
+
+                                    {% for skill in candidate["matched_skills"] %}
+
+                                        <span class="skill">
+
+                                            {{ skill }}
+
+                                        </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+
+                            <div class="text-muted small">
+
+                                ATS Match Score
+
+                            </div>
+
+
+                            <div class="score">
+
+                                {{ candidate["score"] }}%
+
+                            </div>
+
+
+                            {% if candidate["score"] >= 70 %}
+
+                                <span class="badge bg-success">
+
+                                    Shortlisted
+
+                                </span>
+
+                            {% elif candidate["score"] >= 40 %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    Under Review
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Rejected
+
+                                </span>
+
+                            {% endif %}
+
+
+                            <div class="mt-2">
+
+                                <a
+                                    href="{{ url_for('resume_result', resume_id=candidate['id']) }}"
+                                    class="btn btn-dark btn-sm"
+                                >
+
+                                    View Result
+
+                                </a>
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-box">
+
+                <h5 class="mb-2">
+
+                    No candidates yet
+
+                </h5>
+
+
+                <p class="mb-0">
+
+                    Candidates who apply for your jobs
+                    will appear here.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
